@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Routes, Route, useNavigate } from 'react-router-dom'; 
 import { Toaster, toast } from 'react-hot-toast';
-import { FaEye, FaEyeSlash, FaArrowLeft, FaShoppingCart, FaHeart, FaBed } from 'react-icons/fa'; 
+import { FaEye, FaEyeSlash, FaArrowLeft, FaShoppingCart, FaHeart, FaBed, FaTruck, FaShieldAlt, FaStar, FaCheckCircle, FaArrowRight } from 'react-icons/fa'; 
 
 import Navbar from './components/Navbar';
 import Cart from './components/Cart';
@@ -175,21 +175,96 @@ function App() {
             <>
                 {/* Sale Banner */}
                 <div className="sale-banner">
-                  <p className="scrolling-text">🛏️ Exclusive Sale: Up to 50% Off on Premium Mattresses! &nbsp;•&nbsp; Free Delivery Across Tamil Nadu &nbsp;•&nbsp; Shop Now!</p>
+                  <p className="scrolling-text">Exclusive Sale — Up to 50% Off on Premium Mattresses &nbsp; | &nbsp; Free Delivery Across Tamil Nadu &nbsp; | &nbsp; 10-Year Warranty on All Products &nbsp; | &nbsp; Shop Now</p>
                 </div>
 
                 {/* Hero Section */}
                 <div className="hero-section">
-                  <span className="hero-eyebrow">🏆 Tamil Nadu's #1 Mattress Store</span>
-                  <h1 className="hero-title">Sleep Better,<br /><span>Live Healthier</span></h1>
-                  <p className="hero-subtitle">Premium quality mattresses delivered to your doorstep. Comfort you deserve, prices you'll love.</p>
-                  <button className="hero-cta" onClick={() => document.querySelector('.product-grid')?.scrollIntoView({behavior:'smooth'})}>
-                    <FaBed style={{marginRight:'8px'}} /> Shop Collections
-                  </button>
+                  {/* Decorative orbs */}
+                  <div className="hero-orb hero-orb-1"></div>
+                  <div className="hero-orb hero-orb-2"></div>
+                  <div className="hero-orb hero-orb-3"></div>
+
+                  <div className="hero-content">
+                    <span className="hero-eyebrow">Tamil Nadu's #1 Mattress Store</span>
+                    <h1 className="hero-title">
+                      Sleep Better,<br />
+                      <span>Live Healthier</span>
+                    </h1>
+                    <p className="hero-subtitle">
+                      Handcrafted premium mattresses built for perfect spinal support, deep sleep, and lasting comfort — delivered free to your door.
+                    </p>
+                    <div className="hero-actions">
+                      <button className="hero-cta" onClick={() => document.querySelector('.product-grid')?.scrollIntoView({behavior:'smooth'})}>
+                        Shop Collections <FaArrowRight style={{marginLeft:'8px', fontSize:'0.85rem'}} />
+                      </button>
+                      <div className="hero-rating">
+                        <div className="hero-stars">
+                          <FaStar /><FaStar /><FaStar /><FaStar /><FaStar />
+                        </div>
+                        <span>4.9 / 5 from 2,000+ reviews</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stats Bar */}
+                  <div className="hero-stats">
+                    <div className="stat-item">
+                      <span className="stat-number">15,000+</span>
+                      <span className="stat-label">Happy Customers</span>
+                    </div>
+                    <div className="stat-divider"></div>
+                    <div className="stat-item">
+                      <span className="stat-number">50+</span>
+                      <span className="stat-label">Mattress Models</span>
+                    </div>
+                    <div className="stat-divider"></div>
+                    <div className="stat-item">
+                      <span className="stat-number">10 Yr</span>
+                      <span className="stat-label">Warranty</span>
+                    </div>
+                    <div className="stat-divider"></div>
+                    <div className="stat-item">
+                      <span className="stat-number">Free</span>
+                      <span className="stat-label">Delivery</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Trust Badges */}
+                <div className="trust-strip">
+                  <div className="trust-item">
+                    <FaTruck className="trust-icon" />
+                    <div>
+                      <strong>Free Delivery</strong>
+                      <span>Pan Tamil Nadu</span>
+                    </div>
+                  </div>
+                  <div className="trust-item">
+                    <FaShieldAlt className="trust-icon" />
+                    <div>
+                      <strong>10-Year Warranty</strong>
+                      <span>On all products</span>
+                    </div>
+                  </div>
+                  <div className="trust-item">
+                    <FaCheckCircle className="trust-icon" />
+                    <div>
+                      <strong>Certified Quality</strong>
+                      <span>ISI Certified</span>
+                    </div>
+                  </div>
+                  <div className="trust-item">
+                    <FaStar className="trust-icon" />
+                    <div>
+                      <strong>Top Rated</strong>
+                      <span>4.9 Star Reviews</span>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="container">
-                {currentUser && <p className="welcome-msg">Welcome back, <strong>{currentUser}</strong> 👋</p>}
+                {currentUser && <p className="welcome-msg">Welcome back, <strong>{currentUser}</strong></p>}
                 
                 {!loading && (
                     <div className="category-section">
@@ -212,12 +287,32 @@ function App() {
 
                                 return (
                                 <div key={p._id} className="product-card">
-                                    <div onClick={() => navigate(`/product/${p._id}`)} style={{cursor:'pointer', position:'relative', overflow:'hidden'}}>
-                                        <img src={(p.images && p.images[0]) || "https://placehold.co/400"} alt={p.name} loading="lazy" onError={(e)=>{e.target.src="https://placehold.co/400"}}/>
-                                        {discount > 0 && (
-                                            <span className="discount-badge">{discount}% OFF</span>
-                                        )}
+                                    {/* Image with hover overlay */}
+                                    <div className="card-image-wrapper" onClick={() => navigate(`/product/${p._id}`)}>
+                                        <img
+                                          src={(p.images && p.images[0]) || "https://placehold.co/400"}
+                                          alt={p.name}
+                                          loading="lazy"
+                                          onError={(e)=>{e.target.src="https://placehold.co/400"}}
+                                        />
+                                        {discount > 0 && <span className="discount-badge">{discount}% OFF</span>}
+                                        <div className="card-image-overlay">
+                                          <span className="view-details-pill">
+                                            View Details <FaArrowRight size={10} />
+                                          </span>
+                                        </div>
                                     </div>
+
+                                    {/* Wishlist button — floats on image top-right */}
+                                    <button
+                                      className="card-wishlist-btn"
+                                      onClick={() => addToWishlist(p)}
+                                      title="Add to Wishlist"
+                                    >
+                                      <FaHeart />
+                                    </button>
+
+                                    {/* Card body */}
                                     <div className="card-details">
                                         <h3>{p.name}</h3>
                                         <p>{p.size}</p>
@@ -228,14 +323,9 @@ function App() {
                                                 )}
                                                 <span className="price">₹{sellingPrice.toLocaleString()}</span>
                                             </div>
-                                            <div className="buttons-group">
-                                                <button className="wishlist-btn" onClick={() => addToWishlist(p)} title="Add to Wishlist">
-                                                  <FaHeart />
-                                                </button>
-                                                <button className="cart-btn" onClick={() => addToCart(p)}>
-                                                  <FaShoppingCart style={{marginRight:'5px'}} /> Add
-                                                </button>
-                                            </div>
+                                            <button className="cart-btn" onClick={() => addToCart(p)}>
+                                              <FaShoppingCart style={{marginRight:'5px'}} /> Add
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
