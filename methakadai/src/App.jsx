@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Routes, Route, useNavigate } from 'react-router-dom'; 
 import { Toaster, toast } from 'react-hot-toast';
-import { FaEye, FaEyeSlash, FaArrowLeft } from 'react-icons/fa'; 
+import { FaEye, FaEyeSlash, FaArrowLeft, FaShoppingCart, FaHeart, FaBed } from 'react-icons/fa'; 
 
 import Navbar from './components/Navbar';
 import Cart from './components/Cart';
@@ -173,13 +173,27 @@ function App() {
       <Routes>
         <Route path="/" element={
             <>
-                <div className="sale-banner"><p className="scrolling-text">Exclusive New Year Sale: 50% Off!</p></div>
+                {/* Sale Banner */}
+                <div className="sale-banner">
+                  <p className="scrolling-text">🛏️ Exclusive Sale: Up to 50% Off on Premium Mattresses! &nbsp;•&nbsp; Free Delivery Across Tamil Nadu &nbsp;•&nbsp; Shop Now!</p>
+                </div>
+
+                {/* Hero Section */}
+                <div className="hero-section">
+                  <span className="hero-eyebrow">🏆 Tamil Nadu's #1 Mattress Store</span>
+                  <h1 className="hero-title">Sleep Better,<br /><span>Live Healthier</span></h1>
+                  <p className="hero-subtitle">Premium quality mattresses delivered to your doorstep. Comfort you deserve, prices you'll love.</p>
+                  <button className="hero-cta" onClick={() => document.querySelector('.product-grid')?.scrollIntoView({behavior:'smooth'})}>
+                    <FaBed style={{marginRight:'8px'}} /> Shop Collections
+                  </button>
+                </div>
+
                 <div className="container">
-                {currentUser && <h2 style={{textAlign:'center'}}>Welcome, {currentUser}</h2>}
+                {currentUser && <p className="welcome-msg">Welcome back, <strong>{currentUser}</strong> 👋</p>}
                 
                 {!loading && (
-                    <div style={{marginTop: '30px'}}>
-                        <h3 style={{marginBottom: '10px'}}>Categories:</h3>
+                    <div className="category-section">
+                        <h3>Shop by Category</h3>
                         <div className="category-tabs-container">
                             {getCategories().map(cat => (
                                 <button key={cat} className={`tab-btn ${selectedCategory === cat ? 'active' : ''}`} onClick={() => setSelectedCategory(cat)}>{cat}</button>
@@ -188,8 +202,8 @@ function App() {
                     </div>
                 )}
 
-                <div className="product-grid" style={{marginTop:'20px'}}>
-                    {loading ? (Array.from({length:6}).map((_,i)=><div key={i} className="skeleton-card"></div>)) : (
+                <div className="product-grid">
+                    {loading ? (Array.from({length:8}).map((_,i)=><div key={i} className="skeleton-card"></div>)) : (
                         filteredProducts.length > 0 ? (
                             filteredProducts.map(p => {
                                 const sellingPrice = Number(p.price);
@@ -198,38 +212,40 @@ function App() {
 
                                 return (
                                 <div key={p._id} className="product-card">
-                                    <div onClick={() => navigate(`/product/${p._id}`)} style={{cursor:'pointer', position:'relative'}}>
-                                            <img src={(p.images && p.images[0]) || "https://placehold.co/400"} alt={p.name} loading="lazy" style={{width:'100%', height:'200px', objectFit:'cover'}} onError={(e)=>{e.target.src="https://placehold.co/400"}}/>
-                                            {discount > 0 && (
-                                                <span style={{
-                                                    position: 'absolute', top: '10px', left: '10px',
-                                                    background: '#ff4d4d', color: 'white', 
-                                                    padding: '3px 8px', borderRadius: '4px', 
-                                                    fontSize: '11px', fontWeight: 'bold'
-                                                }}>
-                                                    {discount}% OFF
-                                                </span>
-                                            )}
+                                    <div onClick={() => navigate(`/product/${p._id}`)} style={{cursor:'pointer', position:'relative', overflow:'hidden'}}>
+                                        <img src={(p.images && p.images[0]) || "https://placehold.co/400"} alt={p.name} loading="lazy" onError={(e)=>{e.target.src="https://placehold.co/400"}}/>
+                                        {discount > 0 && (
+                                            <span className="discount-badge">{discount}% OFF</span>
+                                        )}
                                     </div>
                                     <div className="card-details">
-                                            <h3>{p.name}</h3>
-                                            <p>{p.size}</p>
-                                            <div className="actions-row">
-                                                <div style={{display:'flex', flexDirection:'column'}}>
-                                                    {mrp > sellingPrice && (
-                                                        <span style={{textDecoration: 'line-through', color: '#888', fontSize: '12px'}}>₹{mrp.toLocaleString()}</span>
-                                                    )}
-                                                    <span className="price">₹{sellingPrice.toLocaleString()}</span>
-                                                </div>
-                                                <div className="buttons-group">
-                                                    <button className="wishlist-btn" onClick={() => addToWishlist(p)}>&hearts;</button>
-                                                    <button className="cart-btn" onClick={() => addToCart(p)}>Add</button>
-                                                </div>
+                                        <h3>{p.name}</h3>
+                                        <p>{p.size}</p>
+                                        <div className="actions-row">
+                                            <div className="price-block">
+                                                {mrp > sellingPrice && (
+                                                    <span className="price-mrp">₹{mrp.toLocaleString()}</span>
+                                                )}
+                                                <span className="price">₹{sellingPrice.toLocaleString()}</span>
                                             </div>
+                                            <div className="buttons-group">
+                                                <button className="wishlist-btn" onClick={() => addToWishlist(p)} title="Add to Wishlist">
+                                                  <FaHeart />
+                                                </button>
+                                                <button className="cart-btn" onClick={() => addToCart(p)}>
+                                                  <FaShoppingCart style={{marginRight:'5px'}} /> Add
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             )})
-                        ) : (<div style={{gridColumn: '1/-1', textAlign: 'center', padding: '40px'}}><p>No products found.</p><button onClick={() => setSelectedCategory("All")}>View All</button></div>)
+                        ) : (
+                          <div className="empty-state">
+                            <p>No products found in this category.</p>
+                            <button onClick={() => setSelectedCategory("All")}>View All Products</button>
+                          </div>
+                        )
                     )}
                 </div>
             </div>

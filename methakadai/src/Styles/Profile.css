@@ -1,191 +1,261 @@
+/* ===== PROFILE PAGE ===== */
 .profile-container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 20px;
-}
-
-.profile-card {
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    overflow: hidden;
-    text-align: center;
-    padding-bottom: 20px;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #2c3e50, #34495e);
-    color: white;
-    padding: 30px;
-}
-
-.avatar-container {
-    position: relative;
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 15px;
-    cursor: pointer;
-}
-
-.avatar {
-    width: 80px;
-    height: 80px;
-    background-color: #f1c40f;
-    color: #2c3e50;
-    font-size: 2.5rem;
-    font-weight: bold;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto 15px;
-    border: 4px solid white;
-}
-
-.profile-details {
-    padding: 30px;
-    text-align: left;
-}
-
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid #eee;
-}
-
-.label {
-    font-weight: bold;
-    color: #7f8c8d;
-}
-
-.value {
-    color: #2c3e50;
-    font-weight: 500;
-}
-
-.back-home-btn {
-    background-color: #3498db;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-/* ... Pazhaya codes ... */
-
-/* INPUT FIELDS EDIT MODE LA */
-.edit-input {
-    width: 60%;
-    padding: 8px;
-    border: 1px solid #3498db;
-    border-radius: 5px;
-    font-size: 0.9rem;
-    background-color: #f0f8ff;
-}
-
-textarea.edit-input {
-    resize: vertical; /* User size maathalam */
-    min-height: 60px;
-}
-
-/* BUTTONS */
-.profile-actions {
-    margin: 20px 0;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    padding: 0 15px;
-}
-
-.edit-btn {
-    background-color: #f39c12;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.save-btn {
-    background-color: #27ae60;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.cancel-btn {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.edit-btn:hover { background-color: #e67e22; }
-.save-btn:hover { background-color: #2ecc71; }
-.cancel-btn:hover { background-color: #c0392b; }
-
-/* Real Profile Image Style */
-.profile-img-circle, .avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 4px solid white;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-.edit-section {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    margin-top: 10px;
-}
-
-.edit-section label {
-    text-align: left;
-    font-size: 0.9rem;
-    color: #bdc3c7;
-}
-
-.camera-overlay {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    background-color: #3498db;
-    color: white;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.2rem;
-    border: 2px solid white;
-    animation: popIn 0.3s ease;
-}
-
-@keyframes popIn {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-}
-
-/* Hover Effect */
-.avatar-container:hover .profile-img-circle {
-    opacity: 0.9;
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 20px;
 }
 
 .profile-title {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #2c3e50;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.profile-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Header */
+.profile-header {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  padding: 36px 30px 28px;
+  text-align: center;
+}
+
+.profile-header h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 16px;
+  letter-spacing: -0.3px;
+}
+
+.profile-header p {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+/* Avatar */
+.avatar-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 14px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  background: rgba(255,255,255,0.25);
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 800;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3.5px solid white;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.profile-img-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.camera-overlay {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: var(--white);
+  color: var(--primary);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  border: 2px solid var(--primary-light);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.avatar-container:hover .avatar {
+  opacity: 0.9;
+}
+
+/* Profile Details */
+.profile-details {
+  padding: 28px;
+  text-align: left;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.value {
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+/* Edit Input */
+.edit-input {
+  width: 60%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  transition: all 0.2s;
+}
+
+.edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+}
+
+textarea.edit-input {
+  resize: vertical;
+  min-height: 60px;
+}
+
+/* Edit Section */
+.edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.edit-section label {
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Profile Actions */
+.profile-actions {
+  margin: 20px 0 4px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 28px;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 12px rgba(255,107,53,0.3);
+}
+
+.edit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255,107,53,0.4);
+}
+
+.save-btn {
+  background: #22C55E;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.save-btn:hover {
+  background: #16A34A;
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  background: #FEF2F2;
+  color: #EF4444;
+  border: 1px solid #FECACA;
+  padding: 10px 24px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #EF4444;
+  color: white;
+  border-color: #EF4444;
+}
+
+/* Back Home */
+.back-home-btn {
+  background: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  transition: all 0.2s ease;
+}
+
+.back-home-btn:hover {
+  background: var(--primary);
+  color: white;
 }

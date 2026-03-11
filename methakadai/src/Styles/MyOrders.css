@@ -1,119 +1,227 @@
+/* ===== MY ORDERS PAGE ===== */
 .orders-container {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 20px;
+  max-width: 860px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.orders-container h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
 }
 
 .no-orders {
-    text-align: center;
-    margin-top: 50px;
-    font-size: 1.2rem;
-    color: #7f8c8d;
+  text-align: center;
+  margin-top: 60px;
+  font-size: 1.05rem;
+  color: var(--text-muted);
 }
 
+/* ===== ORDER CARD ===== */
 .order-card {
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    margin-bottom: 25px;
-    padding: 20px;
-    border: 1px solid #eee;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  transition: box-shadow 0.3s ease;
 }
 
+.order-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Order Header */
 .order-header {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    font-weight: bold;
-    color: #2c3e50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
+.order-header strong {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.order-id {
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 0.95rem;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-xl);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.pending {
+  background: #FFF7ED;
+  color: var(--primary);
+  border: 1px solid #FED7AA;
+}
+
+.status-badge.processing {
+  background: #EFF6FF;
+  color: #3B82F6;
+  border: 1px solid #BFDBFE;
+}
+
+.status-badge.shipped {
+  background: #F0FDF4;
+  color: #22C55E;
+  border: 1px solid #BBF7D0;
+}
+
+.status-badge.delivered {
+  background: #F0FDF4;
+  color: #16A34A;
+  border: 1px solid #86EFAC;
+}
+
+/* Order Item Row */
 .order-item-row {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
 }
 
 .order-item-row img {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 5px;
-    border: 1px solid #ddd;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
+.order-item-row .item-name {
+  font-weight: 600;
+  color: var(--dark);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.order-item-row .item-qty {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.order-item-row .item-price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Order Footer */
 .order-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    padding-top: 10px;
-    border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .payment-mode {
-    font-size: 0.9rem;
-    color: #7f8c8d;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
-/* --- TRACKING BAR STYLES --- */
+.order-total {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.order-total span {
+  color: var(--primary);
+}
+
+/* ===== TRACKING BAR ===== */
 .tracking-container {
-    margin-top: 25px;
-    position: relative;
-    padding: 0 10px;
+  margin-top: 22px;
+  position: relative;
+  padding: 0 8px;
 }
 
 .track-line {
-    background: #e0e0e0;
-    height: 4px;
-    width: 100%;
-    position: absolute;
-    top: 5px;
-    left: 0;
-    z-index: 1;
+  background: var(--border);
+  height: 4px;
+  width: 100%;
+  position: absolute;
+  top: 7px;
+  left: 0;
+  z-index: 1;
+  border-radius: 2px;
 }
 
 .track-progress {
-    background: #27ae60; /* Green Progress */
-    height: 100%;
-    transition: width 0.3s ease;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease;
 }
 
 .track-steps {
-    display: flex;
-    justify-content: space-between;
-    position: relative;
-    z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
 }
 
 .step {
-    text-align: center;
-    width: 25%;
+  text-align: center;
+  width: 25%;
 }
 
 .step .dot {
-    width: 14px;
-    height: 14px;
-    background: #e0e0e0;
-    border-radius: 50%;
-    margin: 0 auto 5px;
-    border: 2px solid white;
+  width: 16px;
+  height: 16px;
+  background: var(--border);
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  border: 2.5px solid var(--white);
+  box-shadow: 0 0 0 2px var(--border);
+  transition: all 0.3s;
 }
 
 .step.active .dot {
-    background: #27ae60; /* Green Dot */
-    transform: scale(1.2);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.2);
+  transform: scale(1.2);
 }
 
 .step span {
-    font-size: 0.75rem;
-    color: #95a5a6;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .step.active span {
-    color: #27ae60;
-    font-weight: bold;
+  color: var(--primary);
+  font-weight: 700;
 }

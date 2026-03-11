@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
+import { FaShoppingCart, FaHeart, FaUser, FaBoxOpen, FaPowerOff } from 'react-icons/fa';
 import '../Styles/Navbar.css'; 
 import logo from '../assets/weblogo.jpeg';
 
-// 🔥 CHANGE 1: Added 'userAvatar' prop here
 function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLogout, userAvatar }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
 
-  // --- PROTECTED NAVIGATION ---
   const handleProtectedNavigation = (path) => {
     if (currentUser) {
         navigate(path);
@@ -34,14 +33,17 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
         <div className="logo">MethaKadai</div>
       </div>
       
+      {/* DESKTOP MENU */}
       <div className="nav-actions desktop-menu">
         
         <div className="wishlist-icon" onClick={() => handleProtectedNavigation('/wishlist')}>
+            <FaHeart style={{fontSize: '1rem'}} />
             <span>Wishlist</span>
             {wishlistCount > 0 && <span className="badge">{wishlistCount}</span>}
         </div>
     
         <div className="cart-icon" onClick={() => handleProtectedNavigation('/cart')}>
+          <FaShoppingCart style={{fontSize: '1rem'}} />
           <span>Cart</span>
           {cartCount > 0 && <span className="badge">{cartCount}</span>}
         </div>
@@ -49,35 +51,33 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
         {currentUser && (
             <button 
                 className="orders-btn" 
-                onClick={() => navigate('/myorders')} 
+                onClick={() => navigate('/myorders')}
                 title="View My Orders"
-                style={{marginRight: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '1rem', fontWeight: '500'}}
             >
+                <FaBoxOpen style={{marginRight: '5px'}} />
                 My Orders
             </button>
         )}
 
         {currentUser ? (
             <div className="user-section">
-    
               <button className="logout-btn-small" onClick={handleLogout} title="Logout">
-                  ⏻
+                  <FaPowerOff />
               </button>
-
-              {/* 🔥 CHANGE 2: Updated Avatar display logic */}
-              <div className="nav-avatar" onClick={() => navigate('/profile')} title="Go to Profile" style={{padding: 0, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <div className="nav-avatar" onClick={() => navigate('/profile')} title="Go to Profile">
                   {userAvatar ? (
                       <img src={userAvatar} alt={currentUser} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
                   ) : (
                       currentUser.charAt(0).toUpperCase()
                   )}
               </div>
-          </div>
+            </div>
         ) : (
             <button className="login-btn" onClick={() => setShowLogin(true)}>Login</button>
         )}
       </div>
 
+      {/* HAMBURGER */}
       <div className="hamburger" onClick={() => setIsMenuOpen(!isMenuOpen)}>
         {isMenuOpen ? "✕" : "☰"} 
       </div>
@@ -86,15 +86,18 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
       {isMenuOpen && (
         <div className="mobile-menu">
             <div className="mobile-item" onClick={() => handleProtectedNavigation('/wishlist')}>
+                <FaHeart style={{marginRight:'8px', color:'var(--primary)'}} />
                 Wishlist ({wishlistCount})
             </div>
             
             <div className="mobile-item" onClick={() => handleProtectedNavigation('/cart')}>
+                <FaShoppingCart style={{marginRight:'8px', color:'var(--primary)'}} />
                 Cart ({cartCount})
             </div>
 
             {currentUser && (
                 <div className="mobile-item" onClick={() => handleNavigation('/myorders')}>
+                    <FaBoxOpen style={{marginRight:'8px', color:'var(--primary)'}} />
                     Order History
                 </div>
             )}
@@ -102,15 +105,17 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
             {currentUser ? (
                 <>
                     <div className="mobile-item" onClick={() => handleNavigation('/profile')}>
+                        <FaUser style={{marginRight:'8px', color:'var(--primary)'}} />
                         Profile ({currentUser})
                     </div>
                     <div className="mobile-item logout-item" onClick={() => { handleLogout(); setIsMenuOpen(false); }}>
+                        <FaPowerOff style={{marginRight:'8px'}} />
                         Logout
                     </div>
                 </>
             ) : (
                 <div className="mobile-item login-item" onClick={() => { setShowLogin(true); setIsMenuOpen(false); }}>
-                    Login
+                    Login / Sign Up
                 </div>
             )}
         </div>

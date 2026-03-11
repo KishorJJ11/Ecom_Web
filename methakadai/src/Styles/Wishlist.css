@@ -1,130 +1,188 @@
-/* client/src/components/Wishlist.css */
+/* ===== WISHLIST PAGE ===== */
 .wishlist-container {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 20px;
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 20px;
 }
 
-.wishlist-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 20px;
+.wishlist-container h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
 }
 
-.wishlist-card {
-    border: 1px solid #eee;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
-}
-
-.wishlist-card:hover {
-    transform: translateY(-5px);
-}
-
-.wishlist-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 5px;
-}
-
-.wishlist-details h3 {
-    margin: 10px 0;
-    font-size: 1.1rem;
-}
-
-.price {
-    color: #27ae60;
-    font-weight: bold;
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-}
-
-.wishlist-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.add-cart-btn {
-    background-color: #3498db;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.remove-btn {
-    background-color: white;
-    color: #e74c3c;
-    border: 1px solid #e74c3c;
-    padding: 8px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.empty-wishlist {
-    text-align: center;
-    margin-top: 50px;
-}
-
-.empty-wishlist button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    background-color: #2c3e50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-/* --- WISHLIST RESPONSIVE --- */
-@media (max-width: 768px) {
-  .wishlist-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 items per row */
-    gap: 10px;
-  }
-  
-  .wishlist-card img {
-    height: 120px; /* Image height kuraikkalam */
-  }
-}
-
-/* Top Back Button */
 .back-btn-top {
-    background: none;
-    border: none;
-    color: #3498db;
-    font-size: 1rem;
-    cursor: pointer;
-    margin-bottom: 10px;
-    font-weight: bold;
-    padding: 0;
-    display: block; /* Thaniya oru line la nikka */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 24px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 0;
+  transition: gap 0.2s;
 }
 
 .back-btn-top:hover {
-    text-decoration: underline;
-    color: #2980b9;
+  gap: 10px;
+  text-decoration: underline;
 }
 
-/* Empty State Button */
-.start-shop-btn {
-    background-color: #f1c40f;
-    border: none;
-    padding: 10px 20px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 15px;
-    color: #2c3e50;
-    font-size: 1rem;
+/* ===== WISHLIST GRID ===== */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
 }
 
-.start-shop-btn:hover {
-    background-color: #f39c12;
+/* ===== WISHLIST CARD ===== */
+.wishlist-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.wishlist-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.wishlist-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Wishlist Details */
+.wishlist-details {
+  padding: 16px;
+}
+
+.wishlist-details h3 {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.wishlist-details h3:hover {
+  color: var(--primary);
+}
+
+.wishlist-details .price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Buttons */
+.wishlist-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.add-cart-btn {
+  flex: 1;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 10px rgba(255,107,53,0.3);
+}
+
+.add-cart-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255,107,53,0.4);
+}
+
+.wishlist-buttons .remove-btn {
+  background: #FEF2F2;
+  color: #EF4444;
+  border: 1px solid #FECACA;
+  padding: 10px 14px;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.wishlist-buttons .remove-btn:hover {
+  background: #EF4444;
+  border-color: #EF4444;
+  color: white;
+}
+
+/* ===== EMPTY WISHLIST ===== */
+.empty-wishlist {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.empty-wishlist p {
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.empty-wishlist .start-shop-btn {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  border-radius: var(--radius-xl);
+  font-size: 0.95rem;
+  box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+  transition: all 0.2s ease;
+}
+
+.empty-wishlist .start-shop-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,107,53,0.45);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .wishlist-card img {
+    height: 160px;
+  }
 }
