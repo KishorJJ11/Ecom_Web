@@ -841,7 +841,7 @@ body {
     padding: 12px;
   }
 
-  .product-card img {
+  .card-image-wrapper img {
     height: 170px;
   }
 
@@ -859,12 +859,8 @@ body {
     gap: 8px;
   }
 
-  .buttons-group {
-    width: 100%;
-  }
-
   .cart-btn {
-    flex: 1;
+    width: 100%;
     text-align: center;
   }
 
