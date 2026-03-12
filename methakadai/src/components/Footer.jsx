@@ -27,6 +27,8 @@ const Footer = () => {
             <p><FaMapMarkerAlt /> Coimbatore &nbsp;|&nbsp; <FaPhoneAlt /> +91 9487411400 &nbsp;|&nbsp; <FaEnvelope /> mkmenterprises92@gmail.com</p>
             <div className="footer-quick-links">
               <span onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Home</span> • 
+              <span onClick={() => { navigate('/about'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> About Us</span> • 
+              <span onClick={() => { navigate('/sleep-guide'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> Sleep Guide</span> • 
               <span onClick={() => { navigate('/cart'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> Cart</span> • 
               <span onClick={() => { navigate('/myorders'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> Orders</span>
             </div>

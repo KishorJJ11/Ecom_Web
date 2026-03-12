@@ -36,6 +36,18 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
       {/* DESKTOP MENU */}
       <div className="nav-actions desktop-menu">
         
+        <div className="cart-icon" onClick={() => handleNavigation('/')}>
+            <span>Home</span>
+        </div>
+
+        <div className="cart-icon" onClick={() => handleNavigation('/about')}>
+            <span>About Us</span>
+        </div>
+
+        <div className="cart-icon" onClick={() => handleNavigation('/sleep-guide')}>
+            <span>Sleep Guide</span>
+        </div>
+
         <div className="wishlist-icon" onClick={() => handleProtectedNavigation('/wishlist')}>
             <FaHeart style={{fontSize: '1rem'}} />
             <span>Wishlist</span>
@@ -85,6 +97,18 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
       {/* MOBILE MENU */}
       {isMenuOpen && (
         <div className="mobile-menu">
+            <div className="mobile-item" onClick={() => handleNavigation('/')}>
+                Home
+            </div>
+
+            <div className="mobile-item" onClick={() => handleNavigation('/about')}>
+                About Us
+            </div>
+            
+            <div className="mobile-item" onClick={() => handleNavigation('/sleep-guide')}>
+                Sleep Guide
+            </div>
+
             <div className="mobile-item" onClick={() => handleProtectedNavigation('/wishlist')}>
                 <FaHeart style={{marginRight:'8px', color:'var(--primary)'}} />
                 Wishlist ({wishlistCount})

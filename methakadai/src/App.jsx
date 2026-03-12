@@ -13,6 +13,8 @@ import Profile from './components/Profile';
 import MyOrders from './components/MyOrders';
 import AdminOrders from './components/AdminOrders';
 import Footer from './components/Footer'; 
+import About from './components/About';
+import SleepGuide from './components/SleepGuide';
 import './Styles/Skeleton.css'; 
 import './App.css';
 
@@ -361,6 +363,10 @@ function App() {
         
         <Route path="/myorders" element={<MyOrders currentUser={currentUser} />} />
         <Route path="/admin" element={<AdminOrders />} />
+        
+        {/* 🔥 NEW CONTENT PAGES */}
+        <Route path="/about" element={<About />} />
+        <Route path="/sleep-guide" element={<SleepGuide />} />
       </Routes>
       <Footer />
     </div>
