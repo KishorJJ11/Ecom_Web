@@ -11,39 +11,27 @@ const Footer = () => {
   return (
     <>
       <footer className="footer-container">
-        <div className="footer-content">
+        <div className="footer-content ultra-compact">
           
-          {/* Column 1: Brand Info */}
-          <div className="footer-section brand">
+          {/* Brand & Socials combined left */}
+          <div className="footer-section brand-compact">
             <h3>MethaKadai</h3>
-            <p>
-              Premium quality mattresses delivered directly to your doorstep in Tamilnadu. 
-              Sleep better, live healthier.
-            </p>
             <div className="social-icons">
               <span className="icon"><a href="https://instagram.com/methakadai" target="_blank" rel="noopener noreferrer" className='a-icon'><FaInstagram /></a></span>
               <span className="icon"><a href="https://wa.me/919487411400" target="_blank" rel="noopener noreferrer" className='a-icon'><FaWhatsapp /></a></span>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="footer-section links">
-            <h4>Quick Links</h4>
-            <ul>
-              <li onClick={() => navigate('/')}>Home</li>
-              <li onClick={() => navigate('/')}>Shop Collections</li>
-              <li onClick={() => navigate('/cart')}>My Cart</li>
-              <li onClick={() => navigate('/myorders')}>Order History</li>
-            </ul>
+          {/* Contact info combined center/right */}
+          <div className="footer-section contact-ultra">
+            <p><FaMapMarkerAlt /> Coimbatore &nbsp;|&nbsp; <FaPhoneAlt /> +91 9487411400 &nbsp;|&nbsp; <FaEnvelope /> mkmenterprises92@gmail.com</p>
+            <div className="footer-quick-links">
+              <span onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Home</span> • 
+              <span onClick={() => { navigate('/cart'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> Cart</span> • 
+              <span onClick={() => { navigate('/myorders'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}> Orders</span>
+            </div>
           </div>
-
-          {/* Column 3: Contact Info */}
-          <div className="footer-section contact">
-            <h4>Contact Us</h4>
-            <p><FaMapMarkerAlt /> 168, C.K. Colony, Gandhipuram Opp. Omnibus Stand, Coimbatore, Tamil Nadu, India</p>
-            <p><FaPhoneAlt /> +91 9487411400</p>
-            <p><FaEnvelope /> mkmenterprises92@gmail.com</p>
-          </div>
+          
         </div>
 
         {/* Bottom Bar */}

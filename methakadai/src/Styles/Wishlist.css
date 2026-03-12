@@ -3,10 +3,12 @@
    =================================================================== */
 
 .wishlist-page {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 32px 20px 60px;
   min-height: 60vh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ===== PAGE HEADER ===== */
@@ -17,6 +19,27 @@
   margin-bottom: 28px;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.back-home-btn {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--dark);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: var(--radius-xl);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+.back-home-btn:hover {
+  background: var(--bg);
+  transform: translateX(-4px);
 }
 
 .wishlist-header h2 {
@@ -60,8 +83,8 @@
 /* ===== WISHLIST GRID ===== */
 .wishlist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
 }
 
 /* ===== WISHLIST ITEM CARD ===== */

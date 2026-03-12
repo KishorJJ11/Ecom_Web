@@ -115,10 +115,7 @@
 }
 
 .hero-title span {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #FFFFFF;
 }
 
 .hero-subtitle {
@@ -239,10 +236,10 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0;
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(145deg, #16213E 0%, #0F3460 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   padding: 0;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 
 .trust-item {
@@ -250,11 +247,11 @@
   align-items: center;
   gap: 14px;
   padding: 20px 36px;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(255,255,255,0.08);
   flex: 1;
   min-width: 180px;
   max-width: 260px;
-  transition: background 0.2s ease;
+  transition: background 0.3s ease;
 }
 
 .trust-item:last-child {
@@ -262,31 +259,32 @@
 }
 
 .trust-item:hover {
-  background: var(--bg);
+  background: rgba(255,255,255,0.04);
 }
 
 .trust-icon {
   font-size: 1.5rem;
-  color: var(--primary);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
 .trust-item div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
 .trust-item strong {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--dark);
+  color: #FFFFFF;
   line-height: 1;
+  letter-spacing: 0.3px;
 }
 
 .trust-item span {
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: rgba(255,255,255,0.65);
 }
 
 /* ===== WELCOME MESSAGE ===== */

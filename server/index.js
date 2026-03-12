@@ -72,8 +72,8 @@ const User = mongoose.models.User || mongoose.model('User', userSchema);
 
 // 🔥 UPDATED ORDER SCHEMA: Added 'username'
 const orderSchema = new mongoose.Schema({
-    username: String, // Store who placed the order
-    name: String, 
+    username: { type: String, index: true }, // Store who placed the order + Index for fast fetching
+    name: { type: String, index: true }, 
     address: String, 
     phone: String, 
     paymentMethod: String, 
@@ -81,7 +81,7 @@ const orderSchema = new mongoose.Schema({
     cartItems: Array, 
     totalAmount: Number, 
     status: { type: String, default: "Ordered" }, 
-    orderDate: { type: Date, default: Date.now } 
+    orderDate: { type: Date, default: Date.now, index: true } // Index for sorting
 });
 const Order = mongoose.models.Order || mongoose.model('Order', orderSchema);
 
@@ -208,7 +208,7 @@ app.get('/api/myorders/:username', async (req, res) => {
                 { username: req.params.username }, // Login Username matches
                 { name: req.params.username }      // Shipping name matches (Backup)
             ]
-        }).sort({ orderDate: -1 }); 
+        }).sort({ orderDate: -1 }).lean(); 
         res.json(o); 
     } catch (e) { res.status(500).json({ message: "Error" }); } 
 });

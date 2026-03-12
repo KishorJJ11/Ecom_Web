@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Toaster, toast } from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
-import { FaSync } from 'react-icons/fa'; // Install react-icons if needed, or remove icon
+import { FaSync, FaArrowLeft } from 'react-icons/fa'; // Install react-icons if needed, or remove icon
 import '../Styles/MyOrders.css';
 
 const MyOrders = ({ currentUser }) => {
@@ -59,8 +59,32 @@ const MyOrders = ({ currentUser }) => {
   );
 
   return (
-    <div style={{ maxWidth: '900px', margin: '30px auto', padding: '20px' }}>
+    <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '32px 20px 60px', minHeight: '60vh', display: 'flex', flexDirection: 'column' }}>
       <Toaster />
+
+      {/* Back Button */}
+      <button 
+        onClick={() => { navigate('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
+        style={{
+          alignSelf: 'flex-start',
+          background: 'transparent',
+          color: 'var(--dark)',
+          border: '1px solid var(--border)',
+          padding: '8px 16px',
+          borderRadius: '30px',
+          fontSize: '0.85rem',
+          fontWeight: '600',
+          cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          marginBottom: '20px',
+          transition: 'all 0.2s ease'
+        }}
+        onMouseOver={(e) => { e.currentTarget.style.background = 'var(--bg)'; e.currentTarget.style.transform = 'translateX(-4px)' }}
+        onMouseOut={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateX(0)' }}
+      >
+        <FaArrowLeft style={{marginRight:'6px'}} /> Continue Shopping
+      </button>
       
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', borderBottom: '2px solid #eee', paddingBottom: '15px'}}>
           <h1 style={{fontSize: '24px', margin:0}}>Order History</h1>
