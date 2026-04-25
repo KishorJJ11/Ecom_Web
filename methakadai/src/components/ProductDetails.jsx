@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'; 
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from '../utils/db';
 import { Toaster, toast } from 'react-hot-toast';
 import '../Styles/ProductDetails.css'; // Make sure path is correct
 
@@ -16,15 +17,15 @@ const ProductDetails = ({ addToCart }) => {
   const API_URL = window.location.hostname === "localhost" ? "http://localhost:5000" : "https://methakadai.onrender.com";
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/products/${id}`)
+    db.getProduct(id)
       .then(res => {
-        setProduct(res.data);
-        if(res.data.images?.length > 0) setMainImage(res.data.images[0]); 
-        else if (res.data.image) setMainImage(res.data.image); 
+        setProduct(res);
+        if(res.images?.length > 0) setMainImage(res.images[0]); 
+        else if (res.image) setMainImage(res.image); 
         else setMainImage("https://placehold.co/400");
 
-        if (res.data.thicknessOptions && res.data.thicknessOptions.length > 0) {
-            setSelectedThickness(res.data.thicknessOptions[0]);
+        if (res.thicknessOptions && res.thicknessOptions.length > 0) {
+            setSelectedThickness(res.thicknessOptions[0]);
         }
       })
       .catch(err => { setError(true); });

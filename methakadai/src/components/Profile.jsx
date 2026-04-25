@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from '../utils/db';
 import { toast } from 'react-hot-toast';
 import { MdEdit } from 'react-icons/md'; // Pencil Icon
 import '../Styles/Profile.css';
@@ -27,23 +28,24 @@ function Profile({ currentUser, setCurrentUser, setUserAvatar }) {
     }
   }, [currentUser, navigate]);
 
-  const fetchUserData = () => {
-    axios.get(`${API_URL}/api/users/${currentUser}`)
-        .then(res => {
-            setUserData(res.data);
+  const fetchUserData = async () => {
+    try {
+        const res = await db.getUser(currentUser);
+        if (res) {
+            setUserData(res);
             setFormData({
-                username: res.data.username,
-                phone: res.data.phone || '',
-                address: res.data.address || '',
-                profilePic: res.data.profilePic || ''
+                username: res.username,
+                phone: res.phone || '',
+                address: res.address || '',
+                profilePic: res.profilePic || ''
             });
-        })
-        .catch(err => {
-            console.error("Error fetching user data:", err);
-            if(currentUser === 'admin') {
-                toast.error("Administrator account not found in database.");
-            }
-        });
+        }
+    } catch(err) {
+        console.error("Error fetching user data:", err);
+        if(currentUser === 'admin') {
+            toast.error("Administrator account not found in database.");
+        }
+    }
   };
 
   const handleChange = (e) => {
@@ -75,7 +77,7 @@ function Profile({ currentUser, setCurrentUser, setUserAvatar }) {
 
   const handleSave = async () => {
     try {
-        const res = await axios.put(`${API_URL}/api/users/${currentUser}`, formData);
+        await db.updateUser(currentUser, formData);
         toast.success("Profile updated successfully");
         
         // 🔥 CRITICAL FIX: Update LocalStorage if username changes
@@ -90,10 +92,10 @@ function Profile({ currentUser, setCurrentUser, setUserAvatar }) {
         }
         
         setIsEditing(false);
-        setUserData(res.data); 
+        setUserData(formData); 
     } catch (error) {
         console.error("Save Error:", error);
-        toast.error("Failed to update. Check Server/Image Size.");
+        toast.error("Failed to update.");
     }
   };
 

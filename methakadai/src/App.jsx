@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from './utils/db';
 import { Routes, Route, useNavigate } from 'react-router-dom'; 
 import { Toaster, toast } from 'react-hot-toast';
 import { FaEye, FaEyeSlash, FaArrowLeft, FaShoppingCart, FaHeart, FaBed, FaTruck, FaShieldAlt, FaStar, FaCheckCircle, FaArrowRight } from 'react-icons/fa'; 
@@ -17,6 +18,71 @@ import About from './components/About';
 import SleepGuide from './components/SleepGuide';
 import './Styles/Skeleton.css'; 
 import './App.css';
+
+const ProductCard = ({ p, navigate, addToWishlist, addToCart }) => {
+    const [imgIdx, setImgIdx] = useState(0);
+    const sellingPrice = Number(p.price);
+    const mrp = (p.mrp && Number(p.mrp) > sellingPrice) ? Number(p.mrp) : sellingPrice;
+    const discount = mrp > sellingPrice ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0;
+    const hasMultiple = p.images && p.images.length > 1;
+
+    return (
+        <div className="product-card">
+            {/* Image Wrapper */}
+            <div className="card-image-wrapper" style={{position: 'relative'}}>
+                <img
+                    src={(p.images && p.images[imgIdx]) || "https://placehold.co/400"}
+                    alt={p.name}
+                    onClick={() => navigate(`/product/${p._id}`)}
+                    onError={(e)=>{e.target.src="https://placehold.co/400"}}
+                />
+                
+                {/* ⬅️ ➡️ Arrows to view photos before clicking 'view details' */}
+                {hasMultiple && (
+                    <div style={{position:'absolute', top:'50%', left:0, width:'100%', display:'flex', justifyContent:'space-between', padding:'0 5px', transform:'translateY(-50%)', zIndex: 2}}>
+                        <button onClick={(e) => { e.stopPropagation(); setImgIdx(prev => prev === 0 ? p.images.length - 1 : prev - 1); }} style={{background:'rgba(255,255,255,0.8)', border:'none', borderRadius:'50%', width:'28px', height:'28px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 2px 5px rgba(0,0,0,0.2)'}}>‹</button>
+                        <button onClick={(e) => { e.stopPropagation(); setImgIdx(prev => prev === p.images.length - 1 ? 0 : prev + 1); }} style={{background:'rgba(255,255,255,0.8)', border:'none', borderRadius:'50%', width:'28px', height:'28px', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 2px 5px rgba(0,0,0,0.2)'}}>›</button>
+                    </div>
+                )}
+
+                {/* Photo Pagination Dots */}
+                {hasMultiple && (
+                    <div style={{position:'absolute', bottom:'10px', left:0, width:'100%', display:'flex', justifyContent:'center', gap:'4px', zIndex: 2}}>
+                        {p.images.map((_, idx) => (
+                            <div key={idx} style={{width:'6px', height:'6px', borderRadius:'50%', background: imgIdx === idx ? 'var(--primary)' : 'rgba(255,255,255,0.6)'}}></div>
+                        ))}
+                    </div>
+                )}
+
+                {discount > 0 && <span className="discount-badge">{discount}% OFF</span>}
+                
+                <div className="card-image-overlay" onClick={() => navigate(`/product/${p._id}`)}>
+                    <span className="view-details-pill">
+                        View Details <FaArrowRight size={10} />
+                    </span>
+                </div>
+            </div>
+
+            <button className="card-wishlist-btn" onClick={() => addToWishlist(p)} title="Add to Wishlist">
+                <FaHeart />
+            </button>
+
+            <div className="card-details">
+                <h3>{p.name}</h3>
+                <p>{p.size}</p>
+                <div className="actions-row">
+                    <div className="price-block">
+                        {mrp > sellingPrice && <span className="price-mrp">₹{mrp.toLocaleString()}</span>}
+                        <span className="price">₹{sellingPrice.toLocaleString()}</span>
+                    </div>
+                    <button className="cart-btn" onClick={() => addToCart(p)}>
+                        <FaShoppingCart style={{marginRight:'5px'}} /> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 function App() {
   const [products, setProducts] = useState([]);
@@ -53,20 +119,20 @@ function App() {
   const fetchUserAvatar = async (uName) => {
     if(!uName) return;
     try {
-        const res = await axios.get(`${API_URL}/api/users/${uName}`);
-        if(res.data.profilePic) setUserAvatar(res.data.profilePic);
+        const user = await db.getUser(uName);
+        if(user && user.profilePic) setUserAvatar(user.profilePic);
     } catch(e) { console.error("Avatar error"); }
   };
 
   useEffect(() => {
     setLoading(true); 
-    axios.get(`${API_URL}/api/products`)
+    db.getProducts()
       .then(res => {
-        setProducts(Array.isArray(res.data) ? res.data : (res.data.products || []));
+        setProducts(Array.isArray(res) ? res : []);
         setLoading(false); 
       })
       .catch(err => { console.error(err); setProducts([]); setLoading(false); });
-  }, [API_URL]);
+  }, []);
 
   useEffect(() => { 
       const storedUser = localStorage.getItem("methaUser"); 
@@ -108,30 +174,22 @@ function App() {
     e.preventDefault();
     if (authView === "login") {
         try {
-            const res = await axios.post(`${API_URL}/api/login`, { email, password });
-            toast.success(res.data.message); 
-            setCurrentUser(res.data.username);
-            fetchUserAvatar(res.data.username); // 🔥 Fetch photo on login
-            localStorage.setItem("methaUser", JSON.stringify(res.data.username)); setShowLogin(false);
-        } catch (error) { toast.error(error.response?.data?.message || "Login Failed"); }
+            const user = await db.login(email, password);
+            toast.success("Login Successful"); 
+            setCurrentUser(user.username);
+            fetchUserAvatar(user.username);
+            localStorage.setItem("methaUser", JSON.stringify(user.username)); setShowLogin(false);
+        } catch (error) { toast.error(error.message || "Login Failed"); }
     } else if (authView === "signup") {
-        if (!isOtpSent) {
-            if(password !== confirmPassword) return toast.error("Passwords do not match");
-            try { await axios.post(`${API_URL}/api/send-otp`, { email }); toast.success("OTP Sent!"); setIsOtpSent(true); } catch (error) { toast.error("Error sending OTP"); }
-        } else {
-            try {
-                const res = await axios.post(`${API_URL}/api/signup`, { username, email, password, otp });
-                toast.success("Registered!"); 
-                setCurrentUser(username);
-                fetchUserAvatar(username); // 🔥 Fetch photo on signup
-                localStorage.setItem("methaUser", JSON.stringify(username)); setShowLogin(false);
-            } catch (error) { toast.error("Invalid OTP"); }
-        }
+        try {
+            const user = await db.signup(username, email, password);
+            toast.success("Registered!"); 
+            setCurrentUser(user.username);
+            fetchUserAvatar(user.username);
+            localStorage.setItem("methaUser", JSON.stringify(user.username)); setShowLogin(false);
+        } catch (error) { toast.error(error.message || "Signup failed"); }
     } else if (authView === "forgot_email") {
-        try { await axios.post(`${API_URL}/api/forget-otp`, { email }); toast.success("OTP Sent"); setAuthView("forgot_reset"); } catch (error) { toast.error("Email not found"); }
-    } else if (authView === "forgot_reset") {
-        if(password !== confirmPassword) return toast.error("Passwords do not match");
-        try { await axios.post(`${API_URL}/api/reset-password`, { email, otp, newPassword: password }); toast.success("Reset Successful"); setAuthView("login"); } catch (error) { toast.error("Invalid OTP"); }
+        toast.error("Forgot password not supported in offline mode.");
     }
   };
 
@@ -162,7 +220,6 @@ function App() {
                 </div>
               )}
               {(authView === 'signup' || authView === 'forgot_reset') && <input type="password" placeholder="Confirm Password" required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} style={{marginTop:'10px'}} />}
-              {((authView === 'signup' && isOtpSent) || authView === 'forgot_reset') && <input type="text" placeholder="OTP" required value={otp} onChange={(e) => setOtp(e.target.value)} style={{marginTop:'10px', borderColor:'#2ecc71'}} />}
               {authView === 'login' && <p style={{textAlign:'right', fontSize:'12px', color:'blue', cursor:'pointer'}} onClick={() => setAuthView('forgot_email')}>Forgot Password?</p>}
               <button className="login-submit" style={{marginTop:'15px'}}>{authView === 'login' ? 'Login' : authView === 'forgot_email' ? 'Send OTP' : 'Submit'}</button>
             </form>
@@ -282,56 +339,9 @@ function App() {
                 <div className="product-grid">
                     {loading ? (Array.from({length:8}).map((_,i)=><div key={i} className="skeleton-card"></div>)) : (
                         filteredProducts.length > 0 ? (
-                            filteredProducts.map(p => {
-                                const sellingPrice = Number(p.price);
-                                const mrp = (p.mrp && Number(p.mrp) > sellingPrice) ? Number(p.mrp) : sellingPrice;
-                                const discount = mrp > sellingPrice ? Math.round(((mrp - sellingPrice) / mrp) * 100) : 0;
-
-                                return (
-                                <div key={p._id} className="product-card">
-                                    {/* Image with hover overlay */}
-                                    <div className="card-image-wrapper" onClick={() => navigate(`/product/${p._id}`)}>
-                                        <img
-                                          src={(p.images && p.images[0]) || "https://placehold.co/400"}
-                                          alt={p.name}
-                                          loading="lazy"
-                                          onError={(e)=>{e.target.src="https://placehold.co/400"}}
-                                        />
-                                        {discount > 0 && <span className="discount-badge">{discount}% OFF</span>}
-                                        <div className="card-image-overlay">
-                                          <span className="view-details-pill">
-                                            View Details <FaArrowRight size={10} />
-                                          </span>
-                                        </div>
-                                    </div>
-
-                                    {/* Wishlist button — floats on image top-right */}
-                                    <button
-                                      className="card-wishlist-btn"
-                                      onClick={() => addToWishlist(p)}
-                                      title="Add to Wishlist"
-                                    >
-                                      <FaHeart />
-                                    </button>
-
-                                    {/* Card body */}
-                                    <div className="card-details">
-                                        <h3>{p.name}</h3>
-                                        <p>{p.size}</p>
-                                        <div className="actions-row">
-                                            <div className="price-block">
-                                                {mrp > sellingPrice && (
-                                                    <span className="price-mrp">₹{mrp.toLocaleString()}</span>
-                                                )}
-                                                <span className="price">₹{sellingPrice.toLocaleString()}</span>
-                                            </div>
-                                            <button className="cart-btn" onClick={() => addToCart(p)}>
-                                              <FaShoppingCart style={{marginRight:'5px'}} /> Add
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            )})
+                            filteredProducts.map(p => (
+                                <ProductCard key={p._id} p={p} navigate={navigate} addToWishlist={addToWishlist} addToCart={addToCart} />
+                            ))
                         ) : (
                           <div className="empty-state">
                             <p>No products found in this category.</p>

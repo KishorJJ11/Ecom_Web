@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from '../utils/db';
 import { toast } from 'react-hot-toast'; 
 import '../Styles/AdminOrders.css'; 
 
@@ -24,16 +25,15 @@ const AdminOrders = () => {
 
   const fetchOrders = async () => {
     try {
-      const res = await axios.get(`${API_URL}/api/orders`);
-      const data = Array.isArray(res.data) ? res.data : [];
-      setOrders(data.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate)));
+      const res = await db.getOrders();
+      setOrders(res.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate)));
     } catch (err) { setOrders([]); }
   };
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get(`${API_URL}/api/products`);
-      setProducts(Array.isArray(res.data) ? res.data : []);
+      const res = await db.getProducts();
+      setProducts(res);
     } catch (err) { setProducts([]); }
   };
 
@@ -43,12 +43,12 @@ const AdminOrders = () => {
   const deleteCategory = async (categoryName) => {
     if (categoryName === "General") return toast.error("Cannot delete 'General'.");
     if (!window.confirm(`Delete '${categoryName}'?`)) return;
-    try { await axios.put(`${API_URL}/api/categories/delete`, { categoryName }); toast.success("Deleted"); fetchProducts(); } catch (error) { toast.error("Failed"); }
+    try { await db.deleteCategory(categoryName); toast.success("Deleted"); fetchProducts(); } catch (error) { toast.error("Failed"); }
   };
 
   const deleteProduct = async (id) => {
     if(!window.confirm("Delete?")) return;
-    try { await axios.delete(`${API_URL}/api/products/${id}`); toast.success("Deleted"); fetchProducts(); } catch (err) { toast.error("Failed"); }
+    try { await db.deleteProduct(id); toast.success("Deleted"); fetchProducts(); } catch (err) { toast.error("Failed"); }
   };
 
   // ✅ EDIT LOGIC: Format "Name:MRP:Price"
@@ -118,11 +118,11 @@ const AdminOrders = () => {
 
     try {
         if (editId) {
-            await axios.put(`${API_URL}/api/products/${editId}`, productToSend);
+            await db.updateProduct(editId, productToSend);
             toast.success('Updated');
             setEditId(null);
         } else {
-            await axios.post(`${API_URL}/api/products`, productToSend);
+            await db.addProduct(productToSend);
             toast.success('Added');
         }
         setNewProduct({ name: '', price: '', mrp: '', size: '', thicknessInput: '', material: '', warranty: '', images: '', description: '', category: '' });
@@ -131,7 +131,7 @@ const AdminOrders = () => {
     setLoading(false);
   };
 
-  const updateStatus = async (id, status) => { try { await axios.put(`${API_URL}/api/orders/${id}/status`, { status }); toast.success("Updated"); fetchOrders(); } catch (err) { toast.error("Failed"); } };
+  const updateStatus = async (id, status) => { try { await db.updateOrderStatus(id, status); toast.success("Updated"); fetchOrders(); } catch (err) { toast.error("Failed"); } };
 
   return (
     <div className="admin-container" style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>

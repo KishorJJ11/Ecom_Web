@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from '../utils/db';
 import { toast } from 'react-hot-toast';
 import { QRCodeCanvas } from 'qrcode.react'; 
 import '../Styles/Checkout.css';
@@ -27,20 +28,21 @@ function Checkout({ cart, clearCart, currentUser }) {
 
   useEffect(() => {
     if (currentUser) {
-        axios.get(`${API_URL}/api/users/${currentUser}`)
-            .then(res => {
-                const user = res.data;
-                setFormData({
-                    name: user.username || '',
-                    address: user.address || '',
-                    phone: user.phone || '',
-                    paymentMethod: 'COD'
-                });
-                toast.success("Shipping details auto-filled");
+        db.getUser(currentUser)
+            .then(user => {
+                if (user) {
+                    setFormData({
+                        name: user.username || '',
+                        address: user.address || '',
+                        phone: user.phone || '',
+                        paymentMethod: 'COD'
+                    });
+                    toast.success("Shipping details auto-filled");
+                }
             })
             .catch(err => console.error("Error fetching user details"));
     }
-  }, [currentUser, API_URL]);
+  }, [currentUser]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -65,16 +67,40 @@ function Checkout({ cart, clearCart, currentUser }) {
         transactionId: formData.paymentMethod === 'UPI' ? transactionId : 'COD-Order' 
     };
 
-    console.log("Placing Order to:", `${API_URL}/api/orders`); // Debugging Line
-
     try {
-        await axios.post(`${API_URL}/api/orders`, orderData);
+        await db.addOrder(orderData);
+
+        // --- TELEGRAM BOT INTEGRATION ---
+        const TELEGRAM_BOT_TOKEN = "8755288554:AAG8Q5E_nr6fNE41fBy5nOemK3nfUnjmBn8";
+        const TELEGRAM_CHAT_ID = "1317341151";
+        
+        let itemsText = cart.map(item => `- ${item.name} (Qty: ${item.quantity}) - ₹${item.price * item.quantity}`).join('\n');
+        let fullMessage = `🛒 *New Order Received!*\n\n👤 *Customer:* ${formData.name}\n📞 *Phone:* ${formData.phone}\n📍 *Address:* ${formData.address}\n\n📦 *Items:*\n${itemsText}\n\n💰 *Total Amount:* ₹${totalAmount}\n💳 *Payment Mode:* ${formData.paymentMethod}\n🆔 *Transaction ID:* ${formData.paymentMethod === 'UPI' ? transactionId : 'COD'}`;
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: `<b>🛒 New Order Received!</b>\n\n<b>👤 Customer:</b> ${formData.name}\n<b>📞 Phone:</b> ${formData.phone}\n<b>📍 Address:</b> ${formData.address}\n\n<b>📦 Items:</b>\n${itemsText}\n\n<b>💰 Total Amount:</b> ₹${totalAmount}\n<b>💳 Payment Mode:</b> ${formData.paymentMethod}\n<b>🆔 Transaction ID:</b> ${formData.paymentMethod === 'UPI' ? transactionId : 'COD'}`,
+                    parse_mode: 'HTML'
+                })
+            });
+            const data = await response.json();
+            if (!data.ok) {
+                console.error('Telegram API Error:', data);
+            }
+        } catch (e) {
+            console.error('Telegram Notification Failed', e);
+        }
+
         toast.success("Order placed successfully! 🎉");
         clearCart();
         navigate('/myorders'); // Redirect to My Orders page instead of Home
     } catch (error) {
         console.error("Order Error:", error);
-        toast.error(error.response?.data?.message || "Failed to place order. Check server connection.");
+        toast.error("Failed to place order.");
     }
   };
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+// import axios from 'axios';
+import * as db from '../utils/db';
 import { Toaster, toast } from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 import { FaSync, FaArrowLeft } from 'react-icons/fa'; // Install react-icons if needed, or remove icon
@@ -11,28 +12,26 @@ const MyOrders = ({ currentUser }) => {
   const navigate = useNavigate();
 
   // Smart API URL
-  const API_URL = window.location.hostname === "localhost" 
-    ? "http://localhost:5000" 
-    : "https://methakadai.onrender.com";
-
   // Function to load orders
   const loadOrders = () => {
-    if (!currentUser) return;
-    setLoading(true);
-    axios.get(`${API_URL}/api/myorders/${currentUser}`)
-      .then(res => {
-        setOrders(Array.isArray(res.data) ? res.data : []);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error("Error fetching orders", err);
-        setLoading(false);
-      });
+    if (currentUser) {
+        setLoading(true);
+        db.getUserOrders(currentUser)
+          .then(data => {
+            setOrders(data.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate)));
+            setLoading(false);
+          })
+          .catch(err => {
+             console.error("Error fetching orders", err);
+             setOrders([]);
+             setLoading(false);
+          });
+    }
   };
 
   useEffect(() => {
     loadOrders();
-  }, [currentUser, API_URL]);
+  }, [currentUser]);
 
   const cancelOrder = async (orderId, currentStatus) => {
     if (currentStatus !== 'Ordered') {
@@ -42,7 +41,7 @@ const MyOrders = ({ currentUser }) => {
     if(!window.confirm("Are you sure you want to cancel this order?")) return;
 
     try {
-        await axios.put(`${API_URL}/api/orders/${orderId}/cancel`);
+        await db.updateOrderStatus(orderId, 'Cancelled');
         toast.success("Order cancelled successfully");
         // Refresh local state
         setOrders(orders.map(order => order._id === orderId ? { ...order, status: 'Cancelled' } : order));
