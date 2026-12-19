@@ -1,3 +1,22 @@
-server/.env
+# Dependencies
 node_modules/
+methakadai/node_modules/
+server/node_modules/
+
+# Environment variables (never commit real secrets)
 .env
+.env.local
+.env.*.local
+server/.env
+methakadai/.env
+
+# Build outputs
+dist/
+methakadai/dist/
+server/dist/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

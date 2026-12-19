@@ -5,7 +5,7 @@ import { FaShoppingCart, FaHeart, FaUser, FaBoxOpen, FaPowerOff } from 'react-ic
 import '../Styles/Navbar.css'; 
 import logo from '../assets/weblogo.jpeg';
 
-function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLogout, userAvatar }) {
+function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, currentUserRole, handleLogout, userAvatar }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
 
@@ -68,6 +68,16 @@ function Navbar({ cartCount, wishlistCount, setShowLogin, currentUser, handleLog
             >
                 <FaBoxOpen style={{marginRight: '5px'}} />
                 My Orders
+            </button>
+        )}
+
+        {currentUserRole === 'admin' && (
+            <button 
+                className="orders-btn" 
+                onClick={() => navigate('/admin')}
+                title="Open Admin Dashboard"
+            >
+                Admin
             </button>
         )}
 
